@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Navigation Bar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #383737;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #383737;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+           
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .nav-links{
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a{
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;            
+        }
+        .nav-links a:hover{
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .logo{
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .Sandwich{
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            padding: 10px;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 768px){
+            .nav-links {
+                display: none;
+                background: #383737;
+                padding: 15px 20px;
+                position: absolute;
+                top: 100%;
+                width: 100%;
+                left: auto;
+                right: 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+
+                justify-content: center;
+                flex-direction: row;
+                align-items: center;
+                gap: 15px;
+            }
+            .nav-links.open{
+                display: flex;
+            }
+            .Sandwich{
+                display: block;
+            }
+        }
+    </style>
+    <script>
+        function toggleMenu(){
+            document.querySelector('.nav-links').classList.toggle('open');
+        }
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Logo</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="Sandwich" onclick="toggleMenu()">&#9776;</div>
+    </div>
+</body>
+
+
+</html>

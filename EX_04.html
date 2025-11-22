@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Media + Clamp</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            /* Part 1 css */
+            .small, .big{
+                display: none;
+            }
+            @media only screen and (max-width: 600px){
+                .small {
+                    display: inline-block;
+                    background: tomato;
+                    color: white;
+                    padding: 12px 20px;
+                    font-size: 1.4rem;
+                    border-radius: 6px;
+                }
+            }
+            @media only screen and (min-width: 601px){
+                .big {
+                    display: inline-block;
+                    background: lightgreen;
+                    padding: 15px 25px;
+                    font-size: 2rem;
+                    border-radius: 6px;
+                }
+            }
+            /* Part 2 css */
+            .wrapper1{
+                display: flex;
+                justify-content: center;
+                padding: 40px 0;
+            }
+            .content1{
+                background: #ccff00;
+                height: 300px;
+                width: clamp(300px, 100%, 800px);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- part1 -->
+        <div class="wrapper">
+            <div class="content">
+                <span class="small">I'm SMALL 🫣</span>
+                <span class="big">I'm BIG 😱</span>
+            </div>
+        </div>
+        <!-- part 2-->
+        <div class="wrapper1">
+            <div class="content1"></div>
+        </div>
+    </body>
+</html>
